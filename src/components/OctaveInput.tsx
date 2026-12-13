@@ -1,15 +1,20 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react'
 
 const DIGITS_ONLY = /^\d*$/
 
-function OctaveInput({ octave, onChange }) {
+interface OctaveInputProps {
+  octave: number
+  onChange: (octave: number) => void
+}
+
+function OctaveInput({ octave, onChange }: OctaveInputProps) {
   const [draft, setDraft] = useState(String(octave))
   // The octave before this round of editing; restored if the field is left empty.
   const previousOctaveRef = useRef(octave)
   const draftRef = useRef(draft)
   const onChangeRef = useRef(onChange)
 
-  function updateDraft(next) {
+  function updateDraft(next: string) {
     draftRef.current = next
     setDraft(next)
   }
@@ -27,7 +32,7 @@ function OctaveInput({ octave, onChange }) {
     [],
   )
 
-  function handleChange(event) {
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
     const next = event.target.value
     if (!DIGITS_ONLY.test(next)) return
     updateDraft(next)
@@ -47,7 +52,7 @@ function OctaveInput({ octave, onChange }) {
     }
   }
 
-  function handleKeyDown(event) {
+  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
     if (event.key === 'Enter') event.currentTarget.blur()
   }
 

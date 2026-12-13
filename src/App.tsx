@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import './App.css'
-import TuningColumn from './components/TuningColumn.jsx'
+import TuningColumn from './components/TuningColumn.tsx'
+import type { Note } from './music/notes.ts'
 
 // Top row (highest string) to bottom row (lowest string).
-const DEFAULT_TUNING = [
+const DEFAULT_TUNING: Note[] = [
   { pitch: 4, octave: 5 }, // E5
   { pitch: 11, octave: 4 }, // B4
   { pitch: 7, octave: 4 }, // G4
@@ -13,9 +14,9 @@ const DEFAULT_TUNING = [
 ]
 
 function App() {
-  const [tuning, setTuning] = useState(DEFAULT_TUNING)
+  const [tuning, setTuning] = useState<Note[]>(DEFAULT_TUNING)
 
-  function updateString(index, patch) {
+  function updateString(index: number, patch: Partial<Note>) {
     setTuning((current) =>
       current.map((note, i) => (i === index ? { ...note, ...patch } : note)),
     )

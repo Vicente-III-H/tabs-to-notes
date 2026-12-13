@@ -1,17 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
-import { NOTE_NAMES_FLAT } from '../music/notes.js'
+import { NOTE_NAMES_FLAT } from '../music/notes.ts'
 
-function NoteSelect({ pitch, onChange }) {
+interface NoteSelectProps {
+  pitch: number
+  onChange: (pitch: number) => void
+}
+
+function NoteSelect({ pitch, onChange }: NoteSelectProps) {
   const [isOpen, setIsOpen] = useState(false)
-  const rootRef = useRef(null)
-  const selectedRef = useRef(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const selectedRef = useRef<HTMLButtonElement>(null)
 
   // Close the dropdown on a click outside it (e.g. on the octave field).
   useEffect(() => {
     if (!isOpen) return
 
-    function handleMouseDown(event) {
-      if (!rootRef.current.contains(event.target)) setIsOpen(false)
+    function handleMouseDown(event: MouseEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) setIsOpen(false)
     }
 
     document.addEventListener('mousedown', handleMouseDown)
@@ -23,7 +28,7 @@ function NoteSelect({ pitch, onChange }) {
     if (isOpen) selectedRef.current?.scrollIntoView({ block: 'nearest' })
   }, [isOpen])
 
-  function choose(nextPitch) {
+  function choose(nextPitch: number) {
     onChange(nextPitch)
     setIsOpen(false)
   }

@@ -1,19 +1,27 @@
 import { useEffect, useRef } from 'react'
-import { formatNote } from '../music/notes.js'
-import NoteSelect from './NoteSelect.jsx'
-import OctaveInput from './OctaveInput.jsx'
+import { formatNote, type Note } from '../music/notes.ts'
+import NoteSelect from './NoteSelect.tsx'
+import OctaveInput from './OctaveInput.tsx'
 
-function BaseNote({ note, isOpen, onToggle, onClose, onChange }) {
-  const rootRef = useRef(null)
+interface BaseNoteProps {
+  note: Note
+  isOpen: boolean
+  onToggle: () => void
+  onClose: () => void
+  onChange: (patch: Partial<Note>) => void
+}
+
+function BaseNote({ note, isOpen, onToggle, onClose, onChange }: BaseNoteProps) {
+  const rootRef = useRef<HTMLDivElement>(null)
 
   // Close the popup on a click outside this base note or on Escape.
   useEffect(() => {
     if (!isOpen) return
 
-    function handleMouseDown(event) {
-      if (!rootRef.current.contains(event.target)) onClose()
+    function handleMouseDown(event: MouseEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) onClose()
     }
-    function handleKeyDown(event) {
+    function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') onClose()
     }
 
