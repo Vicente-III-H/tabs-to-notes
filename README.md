@@ -56,8 +56,3 @@ src/
 The app is built with React 19 and TypeScript, and bundled with Vite.
 
 `App` takes an optional `initialSpacerColumns` prop, which sets how many blank columns a new grid starts with. It defaults to `2`.
-
-## Contributing
-
-- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) with no scope, for example `feat: add editable base notes`.
-- New npm packages are vetted before they're added. See [CLAUDE.md](CLAUDE.md) for the checklist.
