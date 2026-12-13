@@ -1,5 +1,13 @@
 # CLAUDE.md
 
+## Rule: commit messages follow Conventional Commits
+
+Write every commit message in the [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) format: `type: description`, for example `feat: add editable base notes`.
+
+- Use a standard type such as `feat`, `fix`, `refactor`, `style`, `docs`, `test`, `build`, `ci`, `perf` or `chore`.
+- Leave out the scope: write `feat: …`, not `feat(ui): …`.
+- Mark breaking changes with `!` after the type (`feat!: …`) or a `BREAKING CHANGE:` footer.
+
 ## Rule: vet new npm packages and ask before installing
 
 Before installing any new npm package in this repo (`npm install <pkg>`, adding it to `package.json`, or running it with `npx`), research it, report to me, and wait for my permission.
@@ -29,6 +37,8 @@ For each package, give:
 Never describe a package as safe or malware-free if a check was not done. Say what was checked and what was not.
 
 ### 3. Ask first
+
+Remind me to check each package on [Socket](https://socket.dev) (`https://socket.dev/npm/package/<name>`) before I answer.
 
 End with a clear request for permission and stop. Do not install until I say yes.
 
