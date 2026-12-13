@@ -3,7 +3,7 @@ import './App.css'
 import TabGrid from './components/TabGrid.tsx'
 import TuningColumn from './components/TuningColumn.tsx'
 import type { Note } from './music/notes.ts'
-import { createDefaultColumns } from './music/tab.ts'
+import { createDefaultColumns, DEFAULT_SPACER_COLUMNS } from './music/tab.ts'
 
 // Top row (highest string) to bottom row (lowest string).
 const DEFAULT_TUNING: Note[] = [
@@ -15,10 +15,17 @@ const DEFAULT_TUNING: Note[] = [
   { pitch: 4, octave: 3 }, // E3
 ]
 
-function App() {
+interface AppProps {
+  /** Blank spacer columns at the start of a fresh tab grid. Read once, on mount. */
+  initialSpacerColumns?: number
+}
+
+function App({ initialSpacerColumns = DEFAULT_SPACER_COLUMNS }: AppProps) {
   const [tuning, setTuning] = useState<Note[]>(DEFAULT_TUNING)
   // No setter yet: editing and adding columns come in a later step.
-  const [columns] = useState(() => createDefaultColumns(DEFAULT_TUNING.length))
+  const [columns] = useState(() =>
+    createDefaultColumns(DEFAULT_TUNING.length, initialSpacerColumns),
+  )
 
   function updateString(index: number, patch: Partial<Note>) {
     setTuning((current) =>

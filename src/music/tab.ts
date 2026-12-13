@@ -13,7 +13,14 @@ export function createFretColumn(stringCount: number): TabColumn {
   return { id: crypto.randomUUID(), kind: 'frets', frets: Array<string>(stringCount).fill('') }
 }
 
-// A fresh tab: two spacer columns, then one empty fret column.
-export function createDefaultColumns(stringCount: number): TabColumn[] {
-  return [createSpacerColumn(), createSpacerColumn(), createFretColumn(stringCount)]
+export const DEFAULT_SPACER_COLUMNS = 2
+
+// A fresh tab: `spacerCount` spacer columns, then one empty fret column.
+// A negative or fractional count is treated like Array.from's length (floored, min 0).
+export function createDefaultColumns(
+  stringCount: number,
+  spacerCount: number = DEFAULT_SPACER_COLUMNS,
+): TabColumn[] {
+  const spacers = Array.from({ length: spacerCount }, createSpacerColumn)
+  return [...spacers, createFretColumn(stringCount)]
 }
