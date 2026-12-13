@@ -9,7 +9,12 @@
   --dash-faint: #474747;
   --field-border: #444444;
 
-  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* Every dash in the grid is a real em dash (U+2014) at this size. */
+  --dash-size: 24px;
+
+  font-family: var(--font-sans);
   color-scheme: dark;
   -webkit-font-smoothing: antialiased;
 }

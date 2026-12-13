@@ -177,12 +177,16 @@
   height: var(--row-height);
 }
 
-.tab-grid__spacer::before {
-  content: '';
-  width: 22px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--dash);
+.tab-grid__spacer,
+.tab-grid__filler-dash {
+  font-family: var(--font-sans);
+  font-size: var(--dash-size);
+  line-height: 1;
+  user-select: none;
+}
+
+.tab-grid__spacer {
+  color: var(--dash);
 }
 
 .tab-grid__fret {
@@ -193,7 +197,7 @@
   border-radius: 10px;
   outline: none;
   background: var(--field);
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 28px;
   text-align: center;
   transition: border-color 120ms ease;
@@ -201,6 +205,8 @@
 
 .tab-grid__fret::placeholder {
   color: var(--dash-faint);
+  font-family: var(--font-sans);
+  font-size: var(--dash-size);
 }
 
 .tab-grid__fret:focus {
@@ -214,12 +220,12 @@
 }
 
 .tab-grid__filler-line {
-  background-image: repeating-linear-gradient(
-    to right,
-    var(--dash-faint) 0 22px,
-    transparent 22px 67px
-  );
-  background-position: 0 50%;
-  background-repeat: no-repeat;
-  background-size: 100% 2px;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.tab-grid__filler-dash {
+  flex: 0 0 67px;
+  color: var(--dash-faint);
+  text-align: center;
 }
