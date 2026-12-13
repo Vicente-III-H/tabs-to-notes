@@ -2,13 +2,27 @@
   padding: 40px;
 }
 
+/* Editor layout: tuning column + tab grid share row sizing so rows line up. */
+
+.tab-editor {
+  --row-height: 72px;
+  --row-gap: 8px;
+  --grid-padding-y: 24px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
 /* Tuning column */
 
 .tuning-column {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  flex-shrink: 0;
+  gap: var(--row-gap);
   width: max-content;
+  padding-top: var(--grid-padding-y);
 }
 
 .base-note {
@@ -19,14 +33,15 @@
 
 .base-note__label {
   min-width: 128px;
-  padding: 8px 20px;
+  height: var(--row-height);
+  padding: 0 20px;
   border: none;
   border-radius: 20px;
   background: transparent;
   color: var(--accent);
   font-size: 48px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1;
   cursor: pointer;
   transition: background-color 120ms ease;
 }
@@ -125,4 +140,86 @@
 .note-select__option[aria-current='true'] {
   color: var(--accent);
   font-weight: 700;
+}
+
+/* Tab grid */
+
+.tab-grid {
+  display: flex;
+  flex: 1;
+  gap: 24px;
+  min-width: 0;
+  padding: var(--grid-padding-y) 32px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--surface);
+}
+
+.tab-grid__column {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: var(--row-gap);
+}
+
+.tab-grid__column--spacer {
+  width: 40px;
+}
+
+.tab-grid__column--frets {
+  width: 68px;
+}
+
+.tab-grid__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--row-height);
+}
+
+.tab-grid__spacer::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--dash);
+}
+
+.tab-grid__fret {
+  width: 68px;
+  height: 46px;
+  padding: 0;
+  border: 2px solid var(--field-border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--field);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 28px;
+  text-align: center;
+  transition: border-color 120ms ease;
+}
+
+.tab-grid__fret::placeholder {
+  color: var(--dash-faint);
+}
+
+.tab-grid__fret:focus {
+  border-color: var(--accent);
+}
+
+.tab-grid__filler {
+  flex: 1;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.tab-grid__filler-line {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--dash-faint) 0 22px,
+    transparent 22px 67px
+  );
+  background-position: 0 50%;
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
 }

@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import './App.css'
+import TabGrid from './components/TabGrid.tsx'
 import TuningColumn from './components/TuningColumn.tsx'
 import type { Note } from './music/notes.ts'
+import { createDefaultColumns } from './music/tab.ts'
 
 // Top row (highest string) to bottom row (lowest string).
 const DEFAULT_TUNING: Note[] = [
@@ -15,6 +17,8 @@ const DEFAULT_TUNING: Note[] = [
 
 function App() {
   const [tuning, setTuning] = useState<Note[]>(DEFAULT_TUNING)
+  // No setter yet: editing and adding columns come in a later step.
+  const [columns] = useState(() => createDefaultColumns(DEFAULT_TUNING.length))
 
   function updateString(index: number, patch: Partial<Note>) {
     setTuning((current) =>
@@ -24,7 +28,10 @@ function App() {
 
   return (
     <main className="app">
-      <TuningColumn tuning={tuning} onChange={updateString} />
+      <div className="tab-editor">
+        <TuningColumn tuning={tuning} onChange={updateString} />
+        <TabGrid columns={columns} stringCount={tuning.length} />
+      </div>
     </main>
   )
 }
