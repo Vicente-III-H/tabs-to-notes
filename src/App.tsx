@@ -3,7 +3,12 @@ import './App.css'
 import TabGrid from './components/TabGrid.tsx'
 import TuningColumn from './components/TuningColumn.tsx'
 import type { Note } from './music/notes.ts'
-import { createDefaultColumns, DEFAULT_SPACER_COLUMNS } from './music/tab.ts'
+import {
+  createDefaultColumns,
+  DEFAULT_SPACER_COLUMNS,
+  normalizeColumns,
+  setFret,
+} from './music/tab.ts'
 
 // Top row (highest string) to bottom row (lowest string).
 const DEFAULT_TUNING: Note[] = [
@@ -22,10 +27,21 @@ interface AppProps {
 
 function App({ initialSpacerColumns = DEFAULT_SPACER_COLUMNS }: AppProps) {
   const [tuning, setTuning] = useState<Note[]>(DEFAULT_TUNING)
-  // No setter yet: editing and adding columns come in a later step.
-  const [columns] = useState(() =>
+  const [columns, setColumns] = useState(() =>
     createDefaultColumns(DEFAULT_TUNING.length, initialSpacerColumns),
   )
+
+  // The edited column is protected, so emptying it mid-edit doesn't remove it.
+  function handleFretChange(columnId: string, row: number, value: string) {
+    setColumns((current) =>
+      normalizeColumns(setFret(current, columnId, row, value), tuning.length, columnId),
+    )
+  }
+
+  // Once focus leaves a column, any empty column that isn't right-most goes.
+  function handleColumnLeave() {
+    setColumns((current) => normalizeColumns(current, tuning.length, null))
+  }
 
   function updateString(index: number, patch: Partial<Note>) {
     setTuning((current) =>
@@ -37,7 +53,12 @@ function App({ initialSpacerColumns = DEFAULT_SPACER_COLUMNS }: AppProps) {
     <main className="app">
       <div className="tab-editor">
         <TuningColumn tuning={tuning} onChange={updateString} />
-        <TabGrid columns={columns} stringCount={tuning.length} />
+        <TabGrid
+          columns={columns}
+          stringCount={tuning.length}
+          onFretChange={handleFretChange}
+          onColumnLeave={handleColumnLeave}
+        />
       </div>
     </main>
   )
