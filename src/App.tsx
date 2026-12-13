@@ -55,7 +55,7 @@ function App({ initialSpacerColumns = DEFAULT_SPACER_COLUMNS }: AppProps) {
         <TuningColumn tuning={tuning} onChange={updateString} />
         <TabGrid
           columns={columns}
-          stringCount={tuning.length}
+          tuning={tuning}
           onFretChange={handleFretChange}
           onColumnLeave={handleColumnLeave}
         />

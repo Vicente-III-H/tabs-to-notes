@@ -144,13 +144,33 @@
 
 /* Tab grid */
 
+/* Scroll container: the card and the notes below it scroll sideways together. */
 .tab-grid {
-  display: flex;
   flex: 1;
-  gap: 24px;
   min-width: 0;
-  padding: var(--grid-padding-y) 32px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.tab-grid__track {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  min-width: 100%;
+  padding: 0 32px;
+}
+
+/* The rounded card behind the cell area only (not the notes). */
+.tab-grid__card {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: -1;
+  height: calc(
+    var(--grid-padding-y) * 2 + var(--string-count) * var(--row-height) +
+      (var(--string-count) - 1) * var(--row-gap)
+  );
   border-radius: 32px;
   background: var(--surface);
 }
@@ -159,7 +179,13 @@
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+}
+
+.tab-grid__cells {
+  display: flex;
+  flex-direction: column;
   gap: var(--row-gap);
+  padding: var(--grid-padding-y) 0;
 }
 
 .tab-grid__column--spacer {
@@ -213,10 +239,13 @@
   border-color: var(--accent);
 }
 
+/* Takes the remaining width; contain keeps its 60 dashes from widening the track. */
 .tab-grid__filler {
-  flex: 1;
-  flex-shrink: 1;
+  flex: 1 1 0;
+  width: 0;
   min-width: 0;
+  contain: inline-size;
+  overflow: hidden;
 }
 
 .tab-grid__filler-line {
@@ -228,4 +257,26 @@
   flex: 0 0 67px;
   color: var(--dash-faint);
   text-align: center;
+}
+
+/* Translated notes below each fret column */
+
+.tab-grid__notes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tab-grid__notes li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 62px;
+  color: var(--text);
+  font-size: 32px;
+  font-weight: 700;
+  white-space: nowrap;
 }
